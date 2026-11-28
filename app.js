@@ -10138,6 +10138,48 @@ if (backToDashboardBtn) {
 
 }
 
+
+// ==========================================
+// FETCH ALL SUPABASE RECORDS (PAGINATION)
+// ==========================================
+
+async function fetchAllSupabaseRows(
+  buildQuery,
+  pageSize = 1000
+) {
+
+  let allRecords = [];
+
+  for (
+    let from = 0;
+    ;
+    from += pageSize
+  ) {
+
+    const {
+      data,
+      error
+    } = await buildQuery()
+      .range(from, from + pageSize - 1);
+
+    if (error) {
+      throw error;
+    }
+
+    const records = data || [];
+
+    allRecords = allRecords.concat(records);
+
+    if (records.length < pageSize) {
+      break;
+    }
+
+  }
+
+  return allRecords;
+
+}
+
 // ==========================================
 // TOTAL EQUIPMENT CARD
 // ==========================================
@@ -10200,21 +10242,22 @@ if (totalEquipmentCard) {
 
       try {
 
-        // Get all equipment
-        const {
-          data: equipment,
-          error: equipmentError
-        } = await client
-          .from("tblEquipment")
-          .select(
-            "EquipmentID, BMENumber, EquipmentName, Manufacturer, Model, SerialNumber, DepartmentID, StatusID"
-          )
-          .order(
-            "BMENumber",
-            {
-              ascending: true
-            }
-          );
+        
+// Get ALL equipment using pagination
+
+const equipment = await fetchAllSupabaseRows(
+  () => client
+    .from("tblEquipment")
+    .select(
+      "EquipmentID, BMENumber, EquipmentName, Manufacturer, Model, SerialNumber, DepartmentID, StatusID"
+    )
+    .order(
+      "BMENumber",
+      {
+        ascending: true
+      }
+    )
+);
 
         if (equipmentError) {
           throw equipmentError;
@@ -11003,26 +11046,26 @@ if (workingEquipmentCard) {
 
       try {
 
-        // Get working equipment
-        // StatusID = 1 means Working
-        const {
-          data: equipment,
-          error: equipmentError
-        } = await client
-          .from("tblEquipment")
-          .select(
-            "EquipmentID, BMENumber, EquipmentName, Manufacturer, Model, SerialNumber, DepartmentID, StatusID"
-          )
-          .eq(
-            "StatusID",
-            1
-          )
-          .order(
-            "BMENumber",
-            {
-              ascending: true
-            }
-          );
+        
+// Get ALL working equipment using pagination
+
+const equipment = await fetchAllSupabaseRows(
+  () => client
+    .from("tblEquipment")
+    .select(
+      "EquipmentID, BMENumber, EquipmentName, Manufacturer, Model, SerialNumber, DepartmentID, StatusID"
+    )
+    .eq(
+      "StatusID",
+      1
+    )
+    .order(
+      "BMENumber",
+      {
+        ascending: true
+      }
+    )
+);
 
         if (equipmentError) {
           throw equipmentError;
