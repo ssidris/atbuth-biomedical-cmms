@@ -10259,9 +10259,6 @@ const equipment = await fetchAllSupabaseRows(
     )
 );
 
-        if (equipmentError) {
-          throw equipmentError;
-        }
         // Display total number in the report heading
 
 if (title) {
@@ -11067,9 +11064,6 @@ const equipment = await fetchAllSupabaseRows(
     )
 );
 
-        if (equipmentError) {
-          throw equipmentError;
-        }
         // Display working equipment count in title
 
 if (title) {
