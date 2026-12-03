@@ -13333,32 +13333,7 @@ if (!searchValue) {
 
       try {
 
-        // ====================================
-        // LOAD EQUIPMENT
-        // ====================================
-
-        const {
-          data: equipmentData,
-          error: equipmentError
-        } = await client
-          .from("tblEquipment")
-          .select(`
-            EquipmentID,
-            BMENumber,
-            EquipmentName,
-            SerialNumber,
-            DepartmentID
-          `)
-          .order(
-            "BMENumber",
-            {
-              ascending: true
-            }
-          );
-
-        if (equipmentError) {
-          throw equipmentError;
-        }
+        
 
         // LOAD ALL EQUIPMENT USING PAGINATION
 const equipmentData =
@@ -13376,7 +13351,20 @@ const equipmentData =
         ascending: true
       })
   );
+// LOAD DEPARTMENTS
+const {
+  data: departmentData,
+  error: departmentError
+} = await client
+  .from("tblDepartment")
+  .select(`
+    DepartmentID,
+    DepartmentName
+  `);
 
+if (departmentError) {
+  throw departmentError;
+}
         // ====================================
         // FILTER EQUIPMENT
         // ====================================
