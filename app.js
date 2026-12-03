@@ -2526,7 +2526,6 @@ if (pmEquipmentSelect) {
 // ==========================================
 // LOAD EQUIPMENT HISTORY DROPDOWN
 // ==========================================
-
 async function loadEquipmentHistoryDropdown() {
 
   const select =
@@ -2543,22 +2542,19 @@ async function loadEquipmentHistoryDropdown() {
 
   try {
 
-    const {
-    
-const data = await fetchAllSupabaseRows(
-  () => client
-    .from("tblEquipment")
-    .select(
-      "EquipmentID, BMENumber, EquipmentName"
-    )
-    .order(
-      "BMENumber",
-      {
-        ascending: true
-      }
-    )
-);
-
+    const data = await fetchAllSupabaseRows(
+      () => client
+        .from("tblEquipment")
+        .select(
+          "EquipmentID, BMENumber, EquipmentName"
+        )
+        .order(
+          "BMENumber",
+          {
+            ascending: true
+          }
+        )
+    );
 
     select.innerHTML =
       '<option value="">Select equipment</option>';
