@@ -13500,15 +13500,15 @@ String(equipment.DepartmentID)
               equipment.SerialNumber || "";
 
             const department =
-              (
-                departmentData || []
-              )
-              .find(
-                item =>
-                  String(department.DepartmentID) ===
-String(equipment.DepartmentID)
-              )
-              ?.DepartmentName || "";
+  (
+    departmentData || []
+  )
+  .find(
+    item =>
+      String(item.DepartmentID) ===
+      String(equipment.DepartmentID)
+  )
+  ?.DepartmentName || "";
 
             equipmentOption.textContent =
               bme
