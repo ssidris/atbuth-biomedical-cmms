@@ -2755,34 +2755,35 @@ const ngoSearch =
       }
     );
 
-    // Load equipment
+    
+// Load ALL equipment using pagination
 
-    const {
-      data: equipment,
-      error: equipmentError
-    } = await client
+let equipment;
+
+try {
+
+  equipment = await fetchAllSupabaseRows(
+    () => client
       .from("tblEquipment")
-      .select(
-        `
-EquipmentID,
-BMENumber,
-EquipmentName,
-DepartmentID,
-StatusID,
-SourceOfEquipment,
-NGOName
-        `
-      )
-      .order(
-  "BMENumber",
-  {
-    ascending: true
-  }
-);
+      .select(`
+        EquipmentID,
+        BMENumber,
+        EquipmentName,
+        DepartmentID,
+        StatusID,
+        SourceOfEquipment,
+        NGOName
+      `)
+      .order("BMENumber", {
+        ascending: true
+      })
+  );
 
-    if (equipmentError) {
-      throw equipmentError;
-    }
+} catch (equipmentError) {
+
+  throw equipmentError;
+
+}
 
     // Store equipment locally
 
