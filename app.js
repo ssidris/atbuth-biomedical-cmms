@@ -13275,37 +13275,61 @@ async function setupMaintenanceEquipmentSearch() {
           .trim()
           .toLowerCase();
 
-      // ======================================
-      // EMPTY SEARCH
-      // LOAD ALL EQUIPMENT AGAIN
-      // ======================================
+// EMPTY SEARCH - LOAD ALL EQUIPMENT AGAIN
+if (!searchValue) {
 
-      if (!searchValue) {
+  try {
 
-        await loadLookup(
-          "tblEquipment",
-          "EquipmentID",
-          "EquipmentName",
-          "equipmentId",
-          "Select equipment",
-          row => {
+    const allEquipment =
+      await fetchAllSupabaseRows(
+        () => client
+          .from("tblEquipment")
+          .select("*")
+          .order("BMENumber", {
+            ascending: true
+          })
+      );
 
-            const bme =
-              row.BMENumber || "";
+    maintenanceEquipmentDropdown.innerHTML =
+      '<option value="">Select equipment</option>';
 
-            const name =
-              row.EquipmentName || "";
+    allEquipment.forEach(row => {
 
-            return bme
-              ? `${bme} — ${name}`
-              : name;
+      const option =
+        document.createElement("option");
 
-          },
-          "BMENumber"
-        );
+      option.value =
+        row.EquipmentID;
 
-        return;
-      }
+      const bme =
+        row.BMENumber || "";
+
+      const name =
+        row.EquipmentName || "";
+
+      option.textContent =
+        bme ? `${bme} — ${name}` : name;
+
+      maintenanceEquipmentDropdown.appendChild(
+        option
+      );
+
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Error loading all maintenance equipment:",
+      error
+    );
+
+    maintenanceEquipmentDropdown.innerHTML =
+      '<option value="">Unable to load equipment</option>';
+
+  }
+
+  return;
+}
 
       try {
 
@@ -13337,23 +13361,22 @@ async function setupMaintenanceEquipmentSearch() {
         }
 
 
-        // ====================================
-        // LOAD DEPARTMENTS
-        // ====================================
-
-        const {
-          data: departmentData,
-          error: departmentError
-        } = await client
-          .from("tblDepartment")
-          .select(`
-            DepartmentID,
-            DepartmentName
-          `);
-
-        if (departmentError) {
-          throw departmentError;
-        }
+        // LOAD ALL EQUIPMENT USING PAGINATION
+const equipmentData =
+  await fetchAllSupabaseRows(
+    () => client
+      .from("tblEquipment")
+      .select(`
+        EquipmentID,
+        BMENumber,
+        EquipmentName,
+        SerialNumber,
+        DepartmentID
+      `)
+      .order("BMENumber", {
+        ascending: true
+      })
+  );
 
 
         // ====================================
@@ -13385,8 +13408,8 @@ async function setupMaintenanceEquipmentSearch() {
                 )
                 .find(
                   department =>
-                    department.DepartmentID ===
-                    equipment.DepartmentID
+                    String(department.DepartmentID) ===
+String(equipment.DepartmentID)
                 )
                 ?.DepartmentName
                 ?.toLowerCase() || "";
@@ -13482,8 +13505,8 @@ async function setupMaintenanceEquipmentSearch() {
               )
               .find(
                 item =>
-                  item.DepartmentID ===
-                  equipment.DepartmentID
+                  String(department.DepartmentID) ===
+String(equipment.DepartmentID)
               )
               ?.DepartmentName || "";
 
