@@ -13360,7 +13360,6 @@ if (!searchValue) {
           throw equipmentError;
         }
 
-
         // LOAD ALL EQUIPMENT USING PAGINATION
 const equipmentData =
   await fetchAllSupabaseRows(
@@ -13377,7 +13376,6 @@ const equipmentData =
         ascending: true
       })
   );
-
 
         // ====================================
         // FILTER EQUIPMENT
@@ -13435,14 +13433,12 @@ String(equipment.DepartmentID)
             }
           );
 
-
         // ====================================
         // CLEAR EXISTING DROPDOWN
         // ====================================
 
         maintenanceEquipmentDropdown.innerHTML =
           "";
-
 
         // ====================================
         // DEFAULT OPTION
@@ -13473,7 +13469,6 @@ String(equipment.DepartmentID)
         maintenanceEquipmentDropdown.appendChild(
           defaultEquipmentOption
         );
-
 
         // ====================================
         // ADD MATCHING EQUIPMENT
@@ -13552,7 +13547,6 @@ String(equipment.DepartmentID)
   );
 
 }
-
 
 // ==========================================
 // START MAINTENANCE EQUIPMENT SEARCH
