@@ -2544,23 +2544,21 @@ async function loadEquipmentHistoryDropdown() {
   try {
 
     const {
-      data,
-      error
-    } = await client
-      .from("tblEquipment")
-      .select(
-        "EquipmentID, BMENumber, EquipmentName"
-      )
-      .order(
-        "BMENumber",
-        {
-          ascending: true
-        }
-      );
+    
+const data = await fetchAllSupabaseRows(
+  () => client
+    .from("tblEquipment")
+    .select(
+      "EquipmentID, BMENumber, EquipmentName"
+    )
+    .order(
+      "BMENumber",
+      {
+        ascending: true
+      }
+    )
+);
 
-    if (error) {
-      throw error;
-    }
 
     select.innerHTML =
       '<option value="">Select equipment</option>';
