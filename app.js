@@ -13572,52 +13572,49 @@ async function setupPMEquipmentSearch() {
 
       try {
 
-        // ==================================
-        // LOAD EQUIPMENT
-        // ==================================
+        
+// ==================================
+// LOAD EQUIPMENT
+// ==================================
 
-        const {
-          data: pmEquipmentData,
-          error: pmEquipmentError
-        } = await client
-          .from("tblEquipment")
-          .select(`
-            EquipmentID,
-            BMENumber,
-            EquipmentName,
-            SerialNumber,
-            DepartmentID
-          `)
-          .order(
-            "BMENumber",
-            {
-              ascending: true
-            }
-          );
-
-        if (pmEquipmentError) {
-          throw pmEquipmentError;
+const pmEquipmentData =
+  await fetchAllSupabaseRows(
+    () => client
+      .from("tblEquipment")
+      .select(`
+        EquipmentID,
+        BMENumber,
+        EquipmentName,
+        SerialNumber,
+        DepartmentID
+      `)
+      .order(
+        "BMENumber",
+        {
+          ascending: true
         }
+      )
+  );
+     
+// ==================================
+// LOAD DEPARTMENTS
+// ==================================
 
-
-        // ==================================
-        // LOAD DEPARTMENTS
-        // ==================================
-
-        const {
-          data: pmDepartmentData,
-          error: pmDepartmentError
-        } = await client
-          .from("tblDepartment")
-          .select(`
-            DepartmentID,
-            DepartmentName
-          `);
-
-        if (pmDepartmentError) {
-          throw pmDepartmentError;
+const pmDepartmentData =
+  await fetchAllSupabaseRows(
+    () => client
+      .from("tblDepartment")
+      .select(`
+        DepartmentID,
+        DepartmentName
+      `)
+      .order(
+        "DepartmentName",
+        {
+          ascending: true
         }
-
+      )
+  );
 
         // ==================================
         // FILTER EQUIPMENT
@@ -13648,8 +13645,8 @@ async function setupPMEquipmentSearch() {
                 )
                 .find(
                   department =>
-                    department.DepartmentID ===
-                    equipment.DepartmentID
+                    String(department.DepartmentID) ===
+String(equipment.DepartmentID)
                 )
                 ?.DepartmentName
                 ?.toLowerCase() || "";
