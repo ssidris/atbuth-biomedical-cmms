@@ -557,6 +557,7 @@ const equipmentRegistrationForm =
 // GENERIC DROPDOWN LOADER
 // ==========================================
 
+
 async function loadLookup(
   table,
   valueField,
@@ -583,31 +584,21 @@ async function loadLookup(
 
   try {
 
-    const {
-      data,
-      error
-    } = await client
-      .from(table)
-      .select("*")
-      .order(
-        sortField,
-        {
-          ascending: true
-        }
-      );
+    // FETCH ALL RECORDS USING PAGINATION
 
-    if (error) {
+    const data = await fetchAllSupabaseRows(
+      () => client
+        .from(table)
+        .select("*")
+        .order(
+          sortField,
+          {
+            ascending: true
+          }
+        )
+    );
 
-      console.error(
-        `Error loading ${table}:`,
-        error
-      );
-
-      select.innerHTML =
-        `<option value="">Unable to load data</option>`;
-
-      return;
-    }
+    // POPULATE DROPDOWN
 
     (data || []).forEach(
       row => {
